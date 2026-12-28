@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#030817">
+<title>Пока ты жил — Орбита</title>
+<meta name="description" content="Узнай, сколько раз ты облетел Солнце и сколько лет тебе было бы на других планетах. Персональное путешествие от рождения до сегодняшнего дня.">
+<link rel="preload" href="planets.webp" as="image">
+<link href="style.css" rel="stylesheet">
+</head><body>
+<div class="universe"><canvas id="space" aria-hidden="true"></canvas></div>
+<header><button id="restart" aria-label="На стартовый экран"><svg viewBox="0 0 52 42" width="46" height="40" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="25" cy="21" r="13.8"/><ellipse cx="25" cy="21" rx="26" ry="5" transform="rotate(-32 25 21)"/><path d="M40 1l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" stroke="none" fill="#ffb982"/></svg>ОРБИТА</button>
+<button id="audio" aria-pressed="false" aria-label="Музыка"><span class="eq"><i></i><i></i><i></i><i></i><i></i></span><span id="audioLabel">Без звука</span></button></header>
+<main>
+<section id="launch">
+<div class="content">
+<div class="label">Путешествие во времени</div>
+<h1>Пока ты&nbsp;жил<span>.</span></h1>
+<p>Сколько раз ты облетел Солнце? А сколько лет тебе было бы на Сатурне? Посмотри на свою жизнь в масштабах Вселенной.</p>
+<form novalidate>
+<div class="row"><label for="dd">Дата рождения</label><button type="button" id="more" aria-expanded="false">+ Время рождения</button></div>
+<div class="inputs">
+<input inputmode="numeric" id="dd" placeholder="ДД" aria-label="День" autocomplete="bday-day"><em>/</em><input inputmode="numeric" id="mm" placeholder="ММ" aria-label="Месяц" autocomplete="bday-month"><em>/</em><input inputmode="numeric" id="yyyy" placeholder="ГГГГ" aria-label="Год" autocomplete="bday-year">
+<div id="clock" hidden><input inputmode="numeric" id="hours" placeholder="ЧЧ" aria-label="Часы"><em>:</em><input inputmode="numeric" id="minutes" placeholder="ММ" aria-label="Минуты"></div>
+</div>
+<div id="error" role="alert"></div>
+<button class="cta" id="go">Начать полёт</button></form>
+</div>
+</section>
+<div id="story" hidden>
+<section><div class="content"><div class="label" id="birthday"></div>
+<h2>Твоя точка<br>отсчёта<span>.</span></h2>
+<p id="origin"></p><div class="down"><i></i>Листай вниз</div></div></section>
+<section><div class="content"><div class="label">Земля · Сутки</div><h2 id="days"></h2><h3 id="dayUnit"></h3><p>От одного полудня до следующего Земля поворачивается к Солнцу той же стороной. Так мы отсчитываем сутки.</p><small id="seconds"></small></div></section>
+<section><div class="content"><div class="label">Ритм жизни</div><h2 id="beats"></h2><h3>ударов сердца</h3><p>У твоего времени есть свой ритм. Даже пока ты спишь, сердце продолжает отсчитывать секунды.</p><small>Примерная оценка при 70 ударах в минуту.</small></div></section>
+<section><div class="content"><div class="label">Солнечная система</div><h2 id="laps"></h2><h3 id="lapUnit"></h3><p>Каждый день рождения отмечает ещё один круг вокруг Солнца. Земля несёт тебя по орбите со скоростью около 30 километров в секунду.</p><small id="distance"></small></div></section>
+<section><div class="content"><div class="label">Юпитер</div><h2 id="jupiter"></h2><h3>твой возраст в годах Юпитера</h3><p>Чем дальше планета от Солнца, тем длиннее её путь. За один местный год на Земле проходит почти двенадцать лет.</p><small id="jupText"></small></div></section>
+<section><div class="content"><div class="label">Сатурн</div><h2 id="saturn"></h2><h3>твой возраст в годах Сатурна</h3><p>Здесь один год длится почти три десятилетия. Представь, как редко пришлось бы задувать свечи.</p><small id="satText"></small></div></section>
+<section><div class="content"><div class="label">Возвращение домой</div><h2 id="weeks"></h2><h3 id="weekUnit"></h3><p>Каждая искра — неделя твоей жизни. Оранжевая светится прямо сейчас. Что из этой недели тебе хочется запомнить?</p></div></section>
+<section id="end"><div class="content"><div class="label">Земля · Сейчас</div><h2>Пока ты<br>листал<span>…</span></h2><p id="final"></p><button class="cta" id="share">Сохранить открытку</button><button id="again">Изменить дату</button></div></section>
+</div>
+</main>
+<nav id="trail" aria-label="Главы" hidden></nav>
+<audio id="ambience" src="orbit.mp3" preload="none" loop></audio>
+<script src="universe.js"></script><script src="story.js"></script>
+</body></html>
