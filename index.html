@@ -6,7 +6,7 @@
 <title>Пока ты жил — Орбита</title>
 <meta name="description" content="Узнай, сколько раз ты облетел Солнце и сколько лет тебе было бы на других планетах. Персональное путешествие от рождения до сегодняшнего дня.">
 <link rel="preload" href="planets.webp" as="image">
-<link href="style.css" rel="stylesheet">
+<link href="style.css?v=2" rel="stylesheet">
 </head><body>
 <div class="universe"><canvas id="space" aria-hidden="true"></canvas></div>
 <header><button id="restart" aria-label="На стартовый экран"><svg viewBox="0 0 52 42" width="46" height="40" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="25" cy="21" r="13.8"/><ellipse cx="25" cy="21" rx="26" ry="5" transform="rotate(-32 25 21)"/><path d="M40 1l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" stroke="none" fill="#ffb982"/></svg>ОРБИТА</button>
@@ -41,6 +41,9 @@
 </div>
 </main>
 <nav id="trail" aria-label="Главы" hidden></nav>
+<dialog id="postcard" aria-label="Твоя открытка">
+<img id="image" alt="Мой возраст на Земле, Юпитере и Сатурне">
+<div class="tools"><button id="send" class="cta" hidden>Поделиться</button><a id="save" download="orbita.png">Скачать PNG</a><button id="dismiss">Закрыть</button></div></dialog>
 <audio id="ambience" src="orbit.mp3" preload="none" loop></audio>
-<script src="universe.js"></script><script src="story.js"></script>
+<script src="universe.js"></script><script src="story.js?v=2"></script>
 </body></html>

@@ -118,7 +118,19 @@ $('share').onclick=async()=>{
  line('Мой возраст в годах других планет',1490,43,'#ffbb8b')
  line('Юпитер   '+$('jupiter').textContent+'     Сатурн   '+$('saturn').textContent,1585,51)
  line('ОРБИТА   /   '+new Date().toLocaleDateString('ru-RU'),1810,32,'#c4d6ee')
- const link=document.createElement('a');link.download='orbita.png';link.href=poster.toDataURL();link.click()
+ const blob=await new Promise(resolve=>poster.toBlob(resolve,'image/png'))
+ if(!blob)return
+ const url=URL.createObjectURL(blob),card=$('postcard'),file=new File([blob],'orbita.png',{type:'image/png'})
+ $('image').src=url
+ $('save').href=url
+ $('send').hidden=!navigator.canShare?.({files:[file]})
+ $('send').onclick=async()=>{
+  try{await navigator.share({files:[file],title:'Пока ты жил'})}
+  catch(err){if(err.name!=='AbortError')$('save').focus()}
+ }
+ card.onclose=()=>{URL.revokeObjectURL(url);$('image').removeAttribute('src');$('save').removeAttribute('href');$('send').onclick=null}
+ $('dismiss').onclick=()=>card.close()
+ card.showModal()
 }
 requestAnimationFrame(render)
 // Settle on a readable chapter if the gesture ended mid-transition.

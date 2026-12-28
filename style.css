@@ -20,3 +20,11 @@ h1{font-size:clamp(41px,12.7vw,70px);margin:13px 0}p{font-size:16px;line-height:
 @media(max-height:740px) and (max-width:760px){#launch .content{margin-top:max(262px,42svh)}#launch{min-height:645px!important}p{font-size:15px}#launch h1{margin:10px 0}form{margin-top:15px}#story h2{font-size:42px}#story p{font-size:15px}#story h3{font-size:20px}#share{height:45px}small{font-size:13px}}
 @media(max-height:575px) and (min-width:761px){#launch{min-height:610px!important}#story section{height:145svh}header{top:10px}#story h2{font-size:48px}#story p{font-size:16px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+html:has(#postcard[open]){overflow:hidden}
+#postcard{padding:10px;border-radius:22px;border:1px solid #ffffff36;background:#081121;color:#fff;max-width:96vw;max-height:97svh;overscroll-behavior:contain}
+#postcard::backdrop{background:#010710d9;backdrop-filter:blur(14px)}
+#image{width:min(81vw,43svh);border-radius:14px;display:block;margin:auto;aspect-ratio:9/16}
+#postcard:has(#send:not([hidden])) #image{width:min(81vw,39svh)}
+.tools{display:flex;flex-wrap:wrap;justify-content:space-around;align-items:center;font-size:15px}
+#save,#dismiss{padding:14px 8px;display:inline-block}#save{color:#ffbe8e;text-decoration:none}
+#send{margin-top:10px;height:44px;width:100%;font-size:16px}
